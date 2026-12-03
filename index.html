@@ -39,19 +39,18 @@
     <div class="panel__bar" aria-hidden="true"><i></i><i></i><i></i></div>
 
     <div class="panel__body">
-      <div class="cmd" data-copy="npm install -g @jiawei666/egent">
-        <span class="cmd__prompt" aria-hidden="true">$</span>
-        <code>npm install -g <span class="cmd__pkg">@jiawei666/egent</span></code>
-        <button class="copy" type="button" data-copy-command aria-label="复制安装命令">
-          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2" /><path d="M10.5 3.5h-8v8" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
-          <span class="copy__text">复制</span>
-        </button>
-      </div>
-
-      <div class="cmd" data-copy="egent">
-        <span class="cmd__prompt" aria-hidden="true">$</span>
-        <code>egent</code>
-        <button class="copy" type="button" data-copy-command aria-label="复制启动命令">
+      <div class="cmd" data-copy="npm install -g @jiawei666/egent && egent">
+        <div class="cmd__lines">
+          <div class="cmd__line">
+            <span class="cmd__prompt" aria-hidden="true">$</span>
+            <code>npm install -g <span class="cmd__pkg">@jiawei666/egent</span></code>
+          </div>
+          <div class="cmd__line">
+            <span class="cmd__prompt" aria-hidden="true">$</span>
+            <code>egent</code>
+          </div>
+        </div>
+        <button class="copy" type="button" data-copy-command aria-label="复制安装并启动命令">
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2" /><path d="M10.5 3.5h-8v8" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
           <span class="copy__text">复制</span>
         </button>

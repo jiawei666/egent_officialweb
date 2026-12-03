@@ -1,0 +1,308 @@
+(function () {
+  "use strict";
+
+  /* ---------------- 字标：终端逐列绘制 ---------------- */
+
+  // 与 egent 仓库 ui/tui/welcome.go 的 welcomeWideLogo 一致。
+  var ART = [
+    "███████╗ ██████╗ ███████╗███╗   ██╗████████╗",
+    "██╔════╝██╔════╝ ██╔════╝████╗  ██║╚══██╔══╝",
+    "█████╗  ██║  ███╗█████╗  ██╔██╗ ██║   ██║",
+    "██╔══╝  ██║   ██║██╔══╝  ██║╚██╗██║   ██║",
+    "███████╗╚██████╔╝███████╗██║ ╚████║   ██║",
+    "╚══════╝ ╚═════╝ ╚══════╝╚═╝  ╚═══╝   ╚═╝",
+  ];
+
+  // 行色与 TUI 欢迎页一致：primary ×2、secondary ×2、accent ×2。
+  var COLORS = ["#6b50ff", "#6b50ff", "#ff60ff", "#ff60ff", "#68ffd6", "#68ffd6"];
+
+  var CELL_W = 0.6; // 字符格宽（em）
+  var ROW_H = 1.32; // 字符格高（em），等于字体行高
+  var COLUMNS = 44;
+  var FPS = 60;
+
+  // 一个循环：画出来 → 停住 → 擦掉 → 空一拍
+  var REVEAL_MS = 1500;
+  var HOLD_MS = 2600;
+  var CLEAR_MS = 420;
+  var GAP_MS = 520;
+
+  var canvas = document.querySelector(".logo__canvas");
+  if (canvas) initialiseLogo(canvas);
+
+  function initialiseLogo(canvas) {
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var source = document.createElement("canvas");
+    var sourceCtx = source.getContext("2d");
+    var particles = [];
+
+    var width = 0;
+    var height = 0;
+    var dpr = 1;
+    var fontPx = 0;
+    var block = 3;
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var phase = "reveal";
+    var phaseStart = 0;
+    var frame = 0;
+    var lastPaint = 0;
+
+    function build() {
+      var hostWidth = canvas.parentElement.getBoundingClientRect().width;
+      if (!hostWidth) return;
+
+      width = Math.max(180, Math.round(hostWidth));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fontPx = width / (COLUMNS * CELL_W);
+      height = Math.round(fontPx * ROW_H * ART.length);
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.height = height + "px";
+
+      source.width = canvas.width;
+      source.height = canvas.height;
+      sourceCtx.clearRect(0, 0, source.width, source.height);
+      sourceCtx.font = '700 ' + fontPx * dpr + 'px "egent logo", monospace';
+      sourceCtx.textBaseline = "alphabetic";
+
+      var ascent = sourceCtx.measureText("█").actualBoundingBoxAscent;
+      var rowHeight = fontPx * ROW_H * dpr;
+
+      ART.forEach(function (line, index) {
+        sourceCtx.fillStyle = COLORS[index] || COLORS[0];
+        sourceCtx.fillText(line, 0, index * rowHeight + ascent);
+      });
+
+      block = Math.max(2, Math.round(2.5 * dpr));
+
+      particles = sample(rowHeight);
+      phase = "reveal";
+      phaseStart = performance.now();
+      lastPaint = 0;
+
+      if (reduceMotion.matches) {
+        paintStatic();
+        return;
+      }
+      schedule();
+    }
+
+    function sample(rowHeight) {
+      var data = sourceCtx.getImageData(0, 0, source.width, source.height).data;
+      var result = [];
+      var step = Math.max(1, Math.floor(block / 2));
+
+      for (var y = 0; y < source.height; y += block) {
+        for (var x = 0; x < source.width; x += block) {
+          var ink = 0;
+          var count = 0;
+
+          for (var sy = 0; sy < block; sy += step) {
+            for (var sx = 0; sx < block; sx += step) {
+              var px = x + sx;
+              var py = y + sy;
+              if (px >= source.width || py >= source.height) continue;
+              ink += data[(py * source.width + px) * 4 + 3];
+              count += 1;
+            }
+          }
+
+          if (!count || ink / count < 90) continue;
+
+          var row = Math.min(COLORS.length - 1, Math.floor((y + block / 2) / rowHeight));
+          // 对角线推进，比纯竖线更像终端在逐列绘制
+          var columnOrder = (x + block / 2) / source.width;
+          var rowOrder = (y + block / 2) / source.height;
+          result.push({
+            hx: x,
+            hy: y,
+            order: Math.min(1, columnOrder * 0.86 + rowOrder * 0.14),
+            color: COLORS[row],
+          });
+        }
+      }
+
+      return result;
+    }
+
+    function phaseProgress(now) {
+      var elapsed = now - phaseStart;
+
+      if (phase === "reveal") {
+        if (elapsed >= REVEAL_MS) return next("hold", now), 1;
+        return ease(elapsed / REVEAL_MS);
+      }
+      if (phase === "hold") {
+        if (elapsed >= HOLD_MS) return next("clear", now), 1;
+        return 1;
+      }
+      if (phase === "clear") {
+        if (elapsed >= CLEAR_MS) return next("gap", now), 0;
+        return 1 - elapsed / CLEAR_MS;
+      }
+      if (elapsed >= GAP_MS) return next("reveal", now), 0;
+      return 0;
+    }
+
+    function next(name, now) {
+      phase = name;
+      phaseStart = now;
+    }
+
+    function ease(t) {
+      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+
+    function tick(now) {
+      frame = 0;
+
+      if (now - lastPaint >= 1000 / FPS) {
+        lastPaint = now;
+        paint(phaseProgress(now));
+      }
+
+      if (!reduceMotion.matches) {
+        frame = requestAnimationFrame(tick);
+      }
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(tick);
+    }
+
+    function paintStatic() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(source, 0, 0);
+    }
+
+    function paint(progress) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (var index = 0; index < particles.length; index += 1) {
+        var p = particles[index];
+        if (p.order > progress) continue;
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.hx, p.hy, block, block);
+      }
+
+      // 逐列绘制时的前沿光标
+      if (progress < 1) {
+        var cursorX = Math.round(progress * canvas.width);
+        ctx.fillStyle = "rgba(104, 255, 214, 0.9)";
+        ctx.fillRect(cursorX, 0, Math.max(2, block), canvas.height);
+        ctx.fillStyle = "rgba(104, 255, 214, 0.16)";
+        ctx.fillRect(cursorX - block * 3, 0, block * 3, canvas.height);
+      }
+    }
+
+    var resizeTimer = 0;
+    var observer = new ResizeObserver(function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(build, 140);
+    });
+    observer.observe(canvas.parentElement);
+
+    reduceMotion.addEventListener("change", function () {
+      if (reduceMotion.matches) {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        paintStatic();
+      } else {
+        phase = "reveal";
+        phaseStart = performance.now();
+        schedule();
+      }
+    });
+
+    document.fonts.load('700 100px "egent logo"', "█").then(build, build);
+  }
+
+  /* ---------------- 复制命令 ---------------- */
+
+  var toast = document.querySelector(".toast");
+  var toastTimer = null;
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 1600);
+  }
+
+  function legacyCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+
+    var copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {
+      copied = false;
+    }
+
+    document.body.removeChild(area);
+    if (!copied) throw new Error("copy failed");
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        legacyCopy(text);
+      });
+    }
+    return Promise.resolve().then(function () {
+      legacyCopy(text);
+    });
+  }
+
+  function markCopied(button) {
+    var label = button.querySelector(".copy__text");
+    if (button.dataset.resetTimer) clearTimeout(Number(button.dataset.resetTimer));
+
+    button.classList.add("is-copied");
+    if (label) label.textContent = "已复制";
+
+    var timer = setTimeout(function () {
+      button.classList.remove("is-copied");
+      if (label) label.textContent = "复制";
+      delete button.dataset.resetTimer;
+    }, 1600);
+
+    button.dataset.resetTimer = String(timer);
+  }
+
+  document.querySelectorAll("[data-copy-command]").forEach(function (button) {
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      var host = button.closest("[data-copy]");
+      var text = host ? host.getAttribute("data-copy") : "";
+      if (!text) return;
+
+      copyText(text).then(
+        function () {
+          markCopied(button);
+          showToast("已复制");
+        },
+        function () {
+          showToast("复制失败，请手动选择");
+        }
+      );
+    });
+  });
+})();

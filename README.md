@@ -1,0 +1,37 @@
+# egent 官网
+
+`egent.yuanjiawei.me` 的静态单页：纯黑背景、终端配色、ASCII 字标。
+
+## 本地预览
+
+```sh
+python3 serve.py
+```
+
+打开 <http://localhost:4173/>。`serve.py` 关闭了缓存，改完刷新即可。
+
+## 部署
+
+```sh
+npx vercel --prod
+```
+
+没有构建步骤，Vercel 按静态目录发布。
+
+## 结构
+
+- `index.html` — 结构与文案
+- `assets/styles.css` — 主题变量取自 `egent` 仓库 `ui/tui/theme.go` 的 CharmTone 配色
+- `assets/app.js` — 字标动画、复制命令
+- `assets/fonts/egent-logo.woff2` — 只含字标 8 个字符的 JetBrains Mono 子集（868 字节）
+- `favicon.svg` — 三色字标标记
+
+## 字标
+
+文案在 `assets/app.js` 的 `ART` 里，与 `egent` 仓库 `ui/tui/welcome.go` 的
+`welcomeWideLogo` 一致。动画流程：逐列绘制 → 停 2.6s → 擦除 → 空一拍，
+参考 ghostty.org 的 ASCII 动画（同样是按帧播放字符艺术）。
+
+字标只做自动轮播：不响应鼠标移动、悬停和点击；`prefers-reduced-motion` 下只显示静态字标。
+
+改字符后需要重新生成子集字体，否则新字符会回退到系统字体。

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>egent — Golang 实现的轻量 coding agent</title>
+<meta name="description" content="egent 是一个用 Golang 实现的轻量 coding agent：在终端里跑 ReAct 循环，调用文件 / 搜索 / 命令工具，会话可持久化。" />
+<meta name="theme-color" content="#000000" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta property="og:title" content="egent — Golang 实现的轻量 coding agent" />
+<meta property="og:description" content="Golang 实现的轻量 coding agent，在终端里跑 ReAct 循环，调用文件、搜索与命令工具，直到任务完成。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://egent.yuanjiawei.me" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+<a class="skip" href="#install">跳到安装方式</a>
+
+<main>
+  <h1 class="logo">
+    <span class="visually-hidden">egent</span>
+    <canvas class="logo__canvas" aria-hidden="true"></canvas>
+    <noscript>
+      <span class="logo__fallback" aria-hidden="true">███████╗ ██████╗ ███████╗███╗   ██╗████████╗
+██╔════╝██╔════╝ ██╔════╝████╗  ██║╚══██╔══╝
+█████╗  ██║  ███╗█████╗  ██╔██╗ ██║   ██║
+██╔══╝  ██║   ██║██╔══╝  ██║╚██╗██║   ██║
+███████╗╚██████╔╝███████╗██║ ╚████║   ██║
+╚══════╝ ╚═════╝ ╚══════╝╚═╝  ╚═══╝   ╚═╝</span>
+    </noscript>
+  </h1>
+
+  <p class="tagline">Golang 实现的轻量 coding agent。</p>
+
+  <section class="panel" id="install" aria-label="安装与启动">
+    <div class="panel__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="panel__body">
+      <div class="cmd" data-copy="npm install -g @jiawei666/egent">
+        <span class="cmd__prompt" aria-hidden="true">$</span>
+        <code>npm install -g <span class="cmd__pkg">@jiawei666/egent</span></code>
+        <button class="copy" type="button" data-copy-command aria-label="复制安装命令">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2" /><path d="M10.5 3.5h-8v8" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+          <span class="copy__text">复制</span>
+        </button>
+      </div>
+
+      <div class="cmd" data-copy="egent">
+        <span class="cmd__prompt" aria-hidden="true">$</span>
+        <code>egent</code>
+        <button class="copy" type="button" data-copy-command aria-label="复制启动命令">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2" /><path d="M10.5 3.5h-8v8" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+          <span class="copy__text">复制</span>
+        </button>
+      </div>
+
+      <p class="hint">
+        <span class="hint__mark" aria-hidden="true">#</span>
+        先在 ~/.egent/config.json 填 model 与 api_key
+      </p>
+    </div>
+  </section>
+
+  <a class="gh" href="https://github.com/jiawei666/egent" target="_blank" rel="noreferrer">
+    GitHub
+    <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.5 8.5 8.5 3.5M4.2 3.5h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square" /></svg>
+  </a>
+</main>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

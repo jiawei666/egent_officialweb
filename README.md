@@ -32,9 +32,18 @@ npx vercel --prod
 
 - `index.html` — 结构与文案
 - `assets/styles.css` — 主题变量取自 `egent` 仓库 `ui/tui/theme.go` 的 CharmTone 配色
-- `assets/app.js` — 字标动画、复制命令
+- `assets/app.js` — 字标动画、复制命令、中英文案（`I18N` 表）
 - `assets/fonts/egent-logo.woff2` — 只含字标 8 个字符的 JetBrains Mono 子集（868 字节）
 - `favicon.svg` — 三色字标标记
+
+## 中英双语
+
+默认跟随浏览器语言，右上角药丸可切换，选择记在 `localStorage` 的 `egent-lang`。
+文案都在 `assets/app.js` 的 `I18N` 表里，HTML 上用 `data-i18n="key"` 标记文本、
+`data-i18n-aria="key"` 标记 `aria-label`；新增文案两处都补一遍即可。
+
+安装说明分两步：`01` 安装并启动（一条命令复制两行），`02` 填写 `~/.egent/config.json`
+的 `llm` 段（`provider` / `model` / `api_key` / `base_url`），片段直接复制屏幕上的内容。
 
 ## 字标
 

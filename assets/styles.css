@@ -228,7 +228,7 @@ main {
   user-select: none;
 }
 
-.cmd code {
+.cmd__line code {
   flex: 1;
   min-width: 0;
   overflow-x: auto;
@@ -238,7 +238,7 @@ main {
   scrollbar-width: none;
 }
 
-.cmd code::-webkit-scrollbar {
+.cmd__line code::-webkit-scrollbar {
   display: none;
 }
 
@@ -246,21 +246,108 @@ main {
   color: var(--accent);
 }
 
-.hint {
+/* 第二步：可复制的配置片段 */
+
+.cmd--code {
+  align-items: flex-start;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.snippet {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-x: auto;
+  font-size: clamp(12px, 1.6vw, 13px);
+  line-height: 1.7;
+  color: var(--faint);
+  scrollbar-width: none;
+}
+
+.snippet::-webkit-scrollbar {
+  display: none;
+}
+
+.snippet code {
+  font-family: var(--mono);
+  white-space: pre;
+}
+
+.tok {
+  color: var(--accent);
+}
+
+/* ---------- 步骤 ---------- */
+
+.step + .step {
+  margin-top: 16px;
+}
+
+.step__title {
   display: flex;
-  gap: 10px;
-  margin: 4px 0 0;
-  padding: 8px 10px 2px;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 0 10px 6px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.step__num {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+
+.step__note {
+  margin: 0 0 8px;
+  padding: 0 10px;
   font-size: clamp(11px, 1.5vw, 12px);
   line-height: 1.7;
   color: var(--faint);
   text-wrap: pretty;
 }
 
-.hint__mark {
-  flex: none;
-  width: 10px;
-  user-select: none;
+/* ---------- 语言切换 ---------- */
+
+.lang {
+  position: fixed;
+  top: clamp(12px, 2.6vh, 22px);
+  right: var(--gutter);
+  z-index: 5;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(8, 8, 11, 0.82);
+  border: 1px solid var(--surface-line);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+.lang__btn {
+  padding: 3px 9px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--faint);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background 160ms ease;
+}
+
+.lang__btn:hover {
+  color: var(--text);
+}
+
+.lang__btn.is-active {
+  color: var(--accent);
+  background: rgba(104, 255, 214, 0.1);
 }
 
 /* ---------- 复制按钮 ---------- */
@@ -387,13 +474,17 @@ main {
     max-width: 100%;
   }
 
-  .cmd code {
+  .cmd__line code {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     line-height: 1.5;
   }
 
-  .hint {
+  .snippet {
+    font-size: 12px;
+  }
+
+  .step__note {
     font-size: 11px;
   }
 }

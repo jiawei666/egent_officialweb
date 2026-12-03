@@ -17,7 +17,12 @@
 <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
-<a class="skip" href="#install">跳到安装方式</a>
+<a class="skip" href="#install" data-i18n="nav.skip">跳到安装方式</a>
+
+<div class="lang" role="group" aria-label="Language / 语言">
+  <button class="lang__btn is-active" type="button" data-lang="zh" aria-pressed="true">中文</button>
+  <button class="lang__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
 
 <main>
   <h1 class="logo">
@@ -33,33 +38,58 @@
     </noscript>
   </h1>
 
-  <p class="tagline">Golang 实现的轻量 coding agent。</p>
+  <p class="tagline" data-i18n="tagline">Golang 实现的轻量 coding agent。</p>
 
-  <section class="panel" id="install" aria-label="安装与启动">
+  <section class="panel" id="install" aria-label="安装与启动" data-i18n-aria="panel.label">
     <div class="panel__bar" aria-hidden="true"><i></i><i></i><i></i></div>
 
     <div class="panel__body">
-      <div class="cmd" data-copy="npm install -g @jiawei666/egent && egent">
-        <div class="cmd__lines">
-          <div class="cmd__line">
-            <span class="cmd__prompt" aria-hidden="true">$</span>
-            <code>npm install -g <span class="cmd__pkg">@jiawei666/egent</span></code>
+      <div class="step">
+        <p class="step__title">
+          <span class="step__num" aria-hidden="true">01</span>
+          <span data-i18n="step1.title">安装并启动</span>
+        </p>
+
+        <div class="cmd" data-copy="npm install -g @jiawei666/egent &amp;&amp; egent">
+          <div class="cmd__lines">
+            <div class="cmd__line">
+              <span class="cmd__prompt" aria-hidden="true">$</span>
+              <code>npm install -g <span class="cmd__pkg">@jiawei666/egent</span></code>
+            </div>
+            <div class="cmd__line">
+              <span class="cmd__prompt" aria-hidden="true">$</span>
+              <code>egent</code>
+            </div>
           </div>
-          <div class="cmd__line">
-            <span class="cmd__prompt" aria-hidden="true">$</span>
-            <code>egent</code>
-          </div>
+          <button class="copy" type="button" data-copy-command aria-label="复制安装并启动命令" data-i18n-aria="copy.install">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2" /><path d="M10.5 3.5h-8v8" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+            <span class="copy__text" data-i18n="copy">复制</span>
+          </button>
         </div>
-        <button class="copy" type="button" data-copy-command aria-label="复制安装并启动命令">
-          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2" /><path d="M10.5 3.5h-8v8" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
-          <span class="copy__text">复制</span>
-        </button>
       </div>
 
-      <p class="hint">
-        <span class="hint__mark" aria-hidden="true">#</span>
-        先在 ~/.egent/config.json 填 model 与 api_key
-      </p>
+      <div class="step">
+        <p class="step__title">
+          <span class="step__num" aria-hidden="true">02</span>
+          <span data-i18n="step2.title">填写模型配置</span>
+        </p>
+        <p class="step__note" data-i18n="step2.note">打开 ~/.egent/config.json 的 llm 段：provider 可选 openai 或 anthropic，base_url 留空即用官方地址。</p>
+
+        <div class="cmd cmd--code">
+          <pre class="snippet"><code>{
+  "llm": {
+    "provider": <span class="tok">"openai"</span>,
+    "model": <span class="tok">"gpt-5-codex"</span>,
+    "api_key": <span class="tok">"sk-..."</span>,
+    "base_url": <span class="tok">""</span>
+  }
+}</code></pre>
+          <button class="copy" type="button" data-copy-command aria-label="复制模型配置片段" data-i18n-aria="copy.config">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2" /><path d="M10.5 3.5h-8v8" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+            <span class="copy__text" data-i18n="copy">复制</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -222,6 +222,104 @@
     document.fonts.load('700 100px "egent logo"', "█").then(build, build);
   }
 
+  /* ---------------- 中英双语 ---------------- */
+
+  var I18N = {
+    zh: {
+      "meta.title": "egent — Golang 实现的轻量 coding agent",
+      "nav.skip": "跳到安装方式",
+      tagline: "Golang 实现的轻量 coding agent。",
+      "panel.label": "安装与启动",
+      "step1.title": "安装并启动",
+      "step2.title": "填写模型配置",
+      "step2.note": "打开 ~/.egent/config.json 的 llm 段：provider 可选 openai 或 anthropic，base_url 留空即用官方地址。",
+      copy: "复制",
+      "copy.install": "复制安装并启动命令",
+      "copy.config": "复制模型配置片段",
+      "copy.done": "已复制",
+      "toast.copied": "已复制",
+      "toast.failed": "复制失败，请手动选择",
+    },
+    en: {
+      "meta.title": "egent — a lightweight coding agent in Go",
+      "nav.skip": "Skip to install",
+      tagline: "A lightweight coding agent written in Go.",
+      "panel.label": "Install and configure",
+      "step1.title": "Install and run",
+      "step2.title": "Add your model config",
+      "step2.note": "Edit the llm block in ~/.egent/config.json. provider is openai or anthropic; leave base_url empty to use the official endpoint.",
+      copy: "Copy",
+      "copy.install": "Copy install and run command",
+      "copy.config": "Copy model config snippet",
+      "copy.done": "Copied",
+      "toast.copied": "Copied",
+      "toast.failed": "Copy failed, please select manually",
+    },
+  };
+
+  var LANG_KEY = "egent-lang";
+  var lang = readLang();
+
+  function readLang() {
+    try {
+      var saved = localStorage.getItem(LANG_KEY);
+      if (saved === "zh" || saved === "en") return saved;
+    } catch (error) {
+      // 隐私模式下 localStorage 不可用，忽略
+    }
+    var preferred = (navigator.language || "zh").toLowerCase();
+    return preferred.indexOf("zh") === 0 ? "zh" : "en";
+  }
+
+  function t(key) {
+    var table = I18N[lang] || I18N.zh;
+    var value = table[key];
+    return value === undefined ? I18N.zh[key] || "" : value;
+  }
+
+  function applyLang(next) {
+    lang = next === "en" ? "en" : "zh";
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = t("meta.title");
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var value = t(el.getAttribute("data-i18n"));
+      if (value) el.textContent = value;
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var value = t(el.getAttribute("data-i18n-aria"));
+      if (value) el.setAttribute("aria-label", value);
+    });
+
+    document.querySelectorAll("[data-lang]").forEach(function (el) {
+      var active = el.getAttribute("data-lang") === lang;
+      el.classList.toggle("is-active", active);
+      el.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    // 换语言时把复制按钮的临时状态收干净
+    document.querySelectorAll(".copy").forEach(function (button) {
+      if (button.dataset.resetTimer) clearTimeout(Number(button.dataset.resetTimer));
+      delete button.dataset.resetTimer;
+      button.classList.remove("is-copied");
+    });
+
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch (error) {
+      // 存不了就算了
+    }
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyLang(button.getAttribute("data-lang"));
+    });
+  });
+
+  applyLang(lang);
+
   /* ---------------- 复制命令 ---------------- */
 
   var toast = document.querySelector(".toast");
@@ -274,11 +372,11 @@
     if (button.dataset.resetTimer) clearTimeout(Number(button.dataset.resetTimer));
 
     button.classList.add("is-copied");
-    if (label) label.textContent = "已复制";
+    if (label) label.textContent = t("copy.done");
 
     var timer = setTimeout(function () {
       button.classList.remove("is-copied");
-      if (label) label.textContent = "复制";
+      if (label) label.textContent = t("copy");
       delete button.dataset.resetTimer;
     }, 1600);
 
@@ -290,17 +388,23 @@
       event.preventDefault();
       event.stopPropagation();
 
-      var host = button.closest("[data-copy]");
-      var text = host ? host.getAttribute("data-copy") : "";
+      var host = button.closest(".cmd") || button.closest("[data-copy]");
+      var text = host ? host.getAttribute("data-copy") || "" : "";
+
+      // 配置片段不写 data-copy，直接复制屏幕上渲染的那段
+      if (!text && host) {
+        var code = host.querySelector("code");
+        text = code ? code.textContent : "";
+      }
       if (!text) return;
 
       copyText(text).then(
         function () {
           markCopied(button);
-          showToast("已复制");
+          showToast(t("toast.copied"));
         },
         function () {
-          showToast("复制失败，请手动选择");
+          showToast(t("toast.failed"));
         }
       );
     });

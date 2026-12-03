@@ -12,11 +12,21 @@ python3 serve.py
 
 ## 部署
 
+推到 `main` 即自动部署（GitHub `jiawei666/egent_officialweb` → Vercel 项目 `egent_officialweb`），
+线上地址 <https://egent.yuanjiawei.me>。
+
+```sh
+git push origin main
+```
+
+没有构建步骤，Vercel 按静态目录发布。应急时也可以本地直传：
+
 ```sh
 npx vercel --prod
 ```
 
-没有构建步骤，Vercel 按静态目录发布。
+域名 `egent.yuanjiawei.me` 托管在 Cloudflare，用 CNAME 指向 Vercel（关闭代理）。
+改了 Vercel 项目后如果报 DNS 不匹配，重新跑 `npx vercel domains verify egent.yuanjiawei.me` 取新的 CNAME 目标。
 
 ## 结构
 

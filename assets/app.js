@@ -226,7 +226,8 @@
 
   var I18N = {
     zh: {
-      "meta.title": "egent — Golang 实现的轻量 coding agent",
+      "meta.title": "egent — Golang 实现的轻量 coding agent｜终端 AI 编程助手",
+      "meta.description": "egent 是用 Golang 实现的轻量 coding agent，在终端里跑 ReAct 循环，调用文件、搜索与命令工具完成真实任务；会话用 SQLite 持久化，支持 OpenAI / Anthropic 兼容接口。",
       "nav.skip": "跳到安装方式",
       tagline: "Golang 实现的轻量 coding agent。",
       "panel.label": "安装与启动",
@@ -242,9 +243,24 @@
       "copy.done": "已复制",
       "toast.copied": "已复制",
       "toast.failed": "复制失败，请手动选择",
+      "about.title": "egent 是什么",
+      "about.p1": "egent 是一个用 Go 写的轻量 coding agent，在终端里跑 ReAct 循环：模型决定下一步，egent 调用文件、搜索与命令工具执行真实操作，再把结果送回模型，直到任务完成。",
+      "about.p2": "配置只需要一个 OpenAI 或 Anthropic 兼容的模型接口。会话用 SQLite 持久化，按 Tab 就能接着上次的对话继续；执行内核与终端界面分离，同一套循环也能嵌入其他 Go 程序。",
+      "about.f1": "内置工具：读写文件、搜索代码、执行 shell 命令，再加会话持久化与上下文压缩。",
+      "about.f2": "双提供商：OpenAI Responses API 与 Anthropic Messages API，流式响应归一化成同一套类型。",
+      "about.f3": "可扩展：Agent Skills 按需加载，MCP 服务器提供的工具自动注册。",
+      "about.f4": "非交互模式：egent -p \"<prompt>\" 不启动界面直接跑一轮，方便脚本与 CI 调用。",
+      "faq.title": "常见问题",
+      "faq.q1": "egent 怎么安装？",
+      "faq.a1": "npm install -g @jiawei666/egent 即可，需要 Node.js 18 及以上。装完把 ~/.egent/config.json 里 llm 段的 api_key 与 base_url 填上，运行 egent 打开终端界面。",
+      "faq.q2": "egent 支持哪些模型？",
+      "faq.a2": "OpenAI Responses API 与 Anthropic Messages API 两类接口都能用，把 base_url 指向自己的兼容端点即可。",
+      "faq.q3": "egent 只能在终端里交互使用吗？",
+      "faq.a3": "不只能交互。egent -p 会不启动界面直接跑一轮，正文写标准输出，适合脚本、CI 与其他程序化调用；同一套循环也可以作为 Go 框架嵌进自己的程序。",
     },
     en: {
       "meta.title": "egent — a lightweight coding agent in Go",
+      "meta.description": "egent is a lightweight coding agent in Go: a terminal ReAct loop that reads and edits files, searches code and runs shell commands, with SQLite-persisted sessions.",
       "nav.skip": "Skip to install",
       tagline: "A lightweight coding agent written in Go.",
       "panel.label": "Install and configure",
@@ -260,12 +276,28 @@
       "copy.done": "Copied",
       "toast.copied": "Copied",
       "toast.failed": "Copy failed, please select manually",
+      "about.title": "What is egent",
+      "about.p1": "egent is a lightweight coding agent written in Go. It runs a ReAct loop in your terminal: the model picks the next step, egent calls file, search and command tools to do the real work, then feeds the results back until the task is done.",
+      "about.p2": "Configuration is a single OpenAI or Anthropic compatible endpoint. Sessions are persisted in SQLite and resume with Tab; the execution kernel is decoupled from the terminal UI, so the same loop can be embedded in other Go programs.",
+      "about.f1": "Built-in tools: read and edit files, search code, run shell commands, plus persisted sessions and context compaction.",
+      "about.f2": "Two providers: OpenAI Responses API and Anthropic Messages API, normalised into one set of streaming types.",
+      "about.f3": "Extensible: Agent Skills load on demand, and MCP server tools register automatically.",
+      "about.f4": "Non-interactive mode: egent -p \"<prompt>\" runs a single turn with no UI, handy for scripts and CI.",
+      "faq.title": "FAQ",
+      "faq.q1": "How do I install egent?",
+      "faq.a1": "Run npm install -g @jiawei666/egent; Node.js 18 or newer is required. Then fill in llm.api_key and llm.base_url in ~/.egent/config.json and run egent.",
+      "faq.q2": "Which models does egent support?",
+      "faq.a2": "Both the OpenAI Responses API and the Anthropic Messages API work; point base_url at your compatible endpoint.",
+      "faq.q3": "Is egent only usable interactively?",
+      "faq.a3": "No. egent -p runs a single turn with no UI and writes the answer to stdout, which suits scripts, CI and other programmatic callers; the same loop can also be embedded in your own Go program.",
     },
   };
 
   var LANG_KEY = "egent-lang";
   var lang = readLang();
 
+  // 默认中文：静态 HTML 就是中文，页面语言要跟 HTML 一致，
+  // 否则 Googlebot 一类 en-US 的抓取环境会渲染出英文标题，中文查询就抓瞎。
   function readLang() {
     try {
       var saved = localStorage.getItem(LANG_KEY);
@@ -273,8 +305,7 @@
     } catch (error) {
       // 隐私模式下 localStorage 不可用，忽略
     }
-    var preferred = (navigator.language || "zh").toLowerCase();
-    return preferred.indexOf("zh") === 0 ? "zh" : "en";
+    return "zh";
   }
 
   function t(key) {
@@ -283,10 +314,26 @@
     return value === undefined ? I18N.zh[key] || "" : value;
   }
 
+  function setMeta(name, value) {
+    var el = document.querySelector('meta[name="' + name + '"]');
+    if (el) el.setAttribute("content", value);
+  }
+
+  function setMetaProperty(property, value) {
+    var el = document.querySelector('meta[property="' + property + '"]');
+    if (el) el.setAttribute("content", value);
+  }
+
   function applyLang(next) {
     lang = next === "en" ? "en" : "zh";
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     document.title = t("meta.title");
+
+    // 非浏览器可见的元信息也一起跟着切，社交卡片和搜索结果才不会语言混搭
+    setMeta("description", t("meta.description"));
+    setMetaProperty("og:title", t("meta.title"));
+    setMetaProperty("og:description", t("meta.description"));
+    setMetaProperty("og:locale", lang === "zh" ? "zh_CN" : "en_US");
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var value = t(el.getAttribute("data-i18n"));

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Menlo, 'Hiragino Sans', sans-serif">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="#6b50ff" stop-opacity="0.34" />
+      <stop offset="60%" stop-color="#6b50ff" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#6b50ff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6b50ff" />
+      <stop offset="55%" stop-color="#ff60ff" />
+      <stop offset="100%" stop-color="#68ffd6" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#000000" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+
+  <rect x="56" y="52" width="1088" height="526" rx="14" fill="#08080b" stroke="#2a2932" />
+  <line x1="56" y1="104" x2="1144" y2="104" stroke="#2a2932" />
+  <circle cx="84" cy="78" r="5" fill="#2a2932" />
+  <circle cx="102" cy="78" r="5" fill="#2a2932" />
+  <circle cx="120" cy="78" r="5" fill="#2a2932" />
+  <text x="150" y="83" font-size="15" fill="#8d8996">~ — egent</text>
+
+  <text x="100" y="250" font-size="28" fill="#68ffd6">$</text>
+  <text x="130" y="250" font-size="28" fill="#bfbcc8">egent</text>
+
+  <text x="98" y="360" font-size="132" font-weight="bold" letter-spacing="-2" fill="url(#word)">egent</text>
+
+  <text x="100" y="416" font-size="30" fill="#ecebf0">Golang 实现的轻量 coding agent</text>
+  <text x="100" y="462" font-size="21" fill="#8d8996">ReAct 循环 · 文件 / 搜索 / 命令工具 · SQLite 会话 · OpenAI &amp; Anthropic</text>
+
+  <text x="100" y="524" font-size="19" fill="#bfbcc8">npm install -g @jiawei666/egent</text>
+  <text x="1100" y="524" font-size="18" fill="#6b50ff" text-anchor="end">egent.yuanjiawei.me</text>
+</svg>

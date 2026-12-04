@@ -492,6 +492,112 @@ main {
   transform: translate(-50%, 0);
 }
 
+/* ---------- 说明与常见问题（供搜索引擎读取的正文） ---------- */
+
+.about {
+  width: 100%;
+  max-width: 600px;
+  margin-top: clamp(28px, 4.5vw, 46px);
+  padding-top: clamp(20px, 3vw, 28px);
+  text-align: left;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: clamp(12px, 1.6vw, 13px);
+  line-height: 1.8;
+}
+
+.about__title {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.about__title::before {
+  content: "# ";
+  color: var(--accent);
+}
+
+.about__text {
+  margin: 0 0 10px;
+}
+
+.about__list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about__list li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 6px;
+  color: var(--faint);
+}
+
+.about__list li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+}
+
+.faq {
+  border-bottom: 1px solid rgba(58, 57, 67, 0.3);
+}
+
+.faq summary {
+  padding: 10px 0;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  transition: color 160ms ease;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::before {
+  content: "+ ";
+  color: var(--primary);
+}
+
+.faq[open] summary::before {
+  content: "- ";
+}
+
+.faq summary:hover {
+  color: var(--text);
+}
+
+.faq p {
+  margin: 0 0 12px;
+  padding-left: 14px;
+  color: var(--faint);
+  border-left: 1px solid var(--line-soft);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: clamp(26px, 4vw, 40px);
+  font-size: 11px;
+  color: var(--surface-line);
+}
+
+.foot a {
+  color: var(--faint);
+  transition: color 160ms ease;
+}
+
+.foot a:hover {
+  color: var(--text);
+}
+
 /* ---------- 窄屏 ---------- */
 
 @media (max-width: 560px) {

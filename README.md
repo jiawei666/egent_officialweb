@@ -28,6 +28,22 @@ npx vercel --prod
 域名 `egent.yuanjiawei.me` 托管在 Cloudflare，用 CNAME 指向 Vercel（关闭代理）。
 改了 Vercel 项目后如果报 DNS 不匹配，重新跑 `npx vercel domains verify egent.yuanjiawei.me` 取新的 CNAME 目标。
 
+## SEO
+
+- `index.html` 的 `<head>`：canonical、robots、keywords、Open Graph / Twitter Card、
+  `SoftwareApplication` + `WebSite` 的 JSON-LD（名称、类别、编程语言、npm 下载地址、仓库地址）。
+- 正文里 `关于 egent` 与 `常见问题` 两节是给搜索引擎读的真实文字（`<h2>` + 段落 + `<details>`），
+  文案同样走 `data-i18n`，中英两套都要补。
+- `robots.txt` 放行全站并声明 sitemap；`sitemap.xml` 只有首页一条，改内容后记得更新 `lastmod`。
+- `assets/og.png`（1200×630）由 `assets/og.svg` 渲染，改文案后重新生成：
+
+  ```sh
+  rsvg-convert -w 1200 -h 630 assets/og.svg -o assets/og.png
+  ```
+
+提交到各站长平台是手工步骤：Google Search Console 与 Bing Webmaster 提交
+`https://egent.yuanjiawei.me/sitemap.xml`，百度搜索资源平台需要验证站点并提交同一份 sitemap。
+
 ## 结构
 
 - `index.html` — 结构与文案
@@ -38,9 +54,12 @@ npx vercel --prod
 
 ## 中英双语
 
-默认跟随浏览器语言，右上角药丸可切换，选择记在 `localStorage` 的 `egent-lang`。
+默认中文（和静态 HTML 的 `lang` 保持一致，爬虫抓到的就是中文内容），右上角药丸可切到 EN，
+选择记在 `localStorage` 的 `egent-lang`。不再按浏览器语言自动切换——那样 Googlebot 一类
+`en-US` 的抓取环境会渲染出英文标题，中文查询就抓不到页面。
 文案都在 `assets/app.js` 的 `I18N` 表里，HTML 上用 `data-i18n="key"` 标记文本、
 `data-i18n-aria="key"` 标记 `aria-label`；新增文案两处都补一遍即可。
+`meta.title` / `meta.description` 会在切语言时同步写回 `<title>`、`description` 与 OG 标签。
 
 安装说明分三步，按实际顺序排：`01` 用 npm 安装 → `02` 用 `vim ~/.egent/config.json`
 打开配置文件，在 `llm` 段填好 `api_key` 和 `base_url` → `03` 运行 `egent`。

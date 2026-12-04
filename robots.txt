@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://egent.yuanjiawei.me/sitemap.xml

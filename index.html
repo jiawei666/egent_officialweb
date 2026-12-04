@@ -67,20 +67,19 @@
       <div class="step">
         <p class="step__title">
           <span class="step__num" aria-hidden="true">02</span>
-          <span data-i18n="step2.title">配置模型</span>
+          <span data-i18n="step2.title">填入配置</span>
         </p>
-        <p class="step__note" data-i18n="step2.note">打开 ~/.egent/config.json 的 llm 段；没有这个文件就先跑 egent config init 生成模板。provider 可选 openai 或 anthropic，base_url 留空即用官方地址。</p>
+        <p class="step__note" data-i18n="step2.note">在 ~/.egent/config.json 的 llm 段填好 base_url 和 api_key 即可。</p>
 
         <div class="cmd cmd--code">
           <pre class="snippet"><code>{
   "llm": {
     "provider": <span class="tok">"openai"</span>,
-    "model": <span class="tok">"gpt-5-codex"</span>,
     "api_key": <span class="tok">"sk-..."</span>,
     "base_url": <span class="tok">""</span>
   }
 }</code></pre>
-          <button class="copy" type="button" data-copy-command aria-label="复制模型配置片段" data-i18n-aria="copy.config">
+          <button class="copy" type="button" data-copy-command aria-label="复制配置片段" data-i18n-aria="copy.config">
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2" /><path d="M10.5 3.5h-8v8" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
             <span class="copy__text" data-i18n="copy">复制</span>
           </button>

@@ -231,12 +231,13 @@
       tagline: "Golang 实现的轻量 coding agent。",
       "panel.label": "安装与启动",
       "step1.title": "安装",
-      "step2.title": "填入配置",
-      "step2.note": "在 ~/.egent/config.json 的 llm 段填好 base_url 和 api_key 即可。",
+      "step2.title": "填写配置",
+      "step2.note": "安装时已生成 ~/.egent/config.json，打开它把 llm 段的 api_key 填上，走代理再改 base_url。",
+      "step2.example": "配置示例",
       "step3.title": "启动",
       copy: "复制",
       "copy.install": "复制安装命令",
-      "copy.config": "复制配置片段",
+      "copy.config": "复制打开配置的命令",
       "copy.run": "复制启动命令",
       "copy.done": "已复制",
       "toast.copied": "已复制",
@@ -249,11 +250,12 @@
       "panel.label": "Install and configure",
       "step1.title": "Install",
       "step2.title": "Configure",
-      "step2.note": "Fill in base_url and api_key in the llm block of ~/.egent/config.json.",
+      "step2.note": "The installer already wrote ~/.egent/config.json. Open it and set llm.api_key; change base_url only when going through a proxy.",
+      "step2.example": "Example config",
       "step3.title": "Run",
       copy: "Copy",
       "copy.install": "Copy install command",
-      "copy.config": "Copy config snippet",
+      "copy.config": "Copy the command that opens the config",
       "copy.run": "Copy run command",
       "copy.done": "Copied",
       "toast.copied": "Copied",
@@ -394,12 +396,6 @@
 
       var host = button.closest(".cmd") || button.closest("[data-copy]");
       var text = host ? host.getAttribute("data-copy") || "" : "";
-
-      // 配置片段不写 data-copy，直接复制屏幕上渲染的那段
-      if (!text && host) {
-        var code = host.querySelector("code");
-        text = code ? code.textContent : "";
-      }
       if (!text) return;
 
       copyText(text).then(

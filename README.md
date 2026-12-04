@@ -42,8 +42,10 @@ npx vercel --prod
 文案都在 `assets/app.js` 的 `I18N` 表里，HTML 上用 `data-i18n="key"` 标记文本、
 `data-i18n-aria="key"` 标记 `aria-label`；新增文案两处都补一遍即可。
 
-安装说明分三步，按实际顺序排：`01` 用 npm 安装 → `02` 在 `~/.egent/config.json`
-的 `llm` 段填好 `base_url` 和 `api_key` → `03` 运行 `egent`。每段命令都有独立的复制按钮。
+安装说明分三步，按实际顺序排：`01` 用 npm 安装 → `02` 用 `vim ~/.egent/config.json`
+打开配置文件，在 `llm` 段填好 `api_key`（走代理再改 `base_url`）→ `03` 运行 `egent`。
+每步的 `$` 命令行都有独立的复制按钮，复制出来的是可直接执行的命令；第二步的 JSON 只作参考，
+不提供复制。
 
 ## 字标
 

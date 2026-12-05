@@ -30,16 +30,22 @@ npx vercel --prod
 
 ## SEO
 
-- `index.html` 的 `<head>`：canonical、robots、keywords、Open Graph / Twitter Card、
-  `SoftwareApplication` + `WebSite` 的 JSON-LD（名称、类别、编程语言、npm 下载地址、仓库地址）。
-- 正文里 `关于 egent` 与 `常见问题` 两节是给搜索引擎读的真实文字（`<h2>` + 段落 + `<details>`），
-  文案同样走 `data-i18n`，中英两套都要补。
-- `robots.txt` 放行全站并声明 sitemap；`sitemap.xml` 只有首页一条，改内容后记得更新 `lastmod`。
-- `assets/og.png`（1200×630）由 `assets/og.svg` 渲染，改文案后重新生成：
+页面正文只有字标、一句话和三步安装，可索引文字全部集中在 `<head>`，不改视觉：
 
-  ```sh
-  rsvg-convert -w 1200 -h 630 assets/og.svg -o assets/og.png
-  ```
+- `title` / `description` / `keywords` / `application-name`：中文关键词（coding agent、Golang、终端 AI 编程助手、CLI agent、ReAct、MCP 等）
+- canonical、robots、`applicable-device`（百度）、Open Graph / Twitter Card + `assets/og.png`
+- JSON-LD 的 `SoftwareApplication`：`applicationCategory`、`programmingLanguage`、`keywords`、
+  `featureList`、`softwareRequirements`、npm `downloadUrl` 与 `codeRepository`
+
+切语言时 `meta.title` / `meta.description` 会同步写回 `<title>`、`description` 与 OG 标签，
+所以 `I18N` 里的这两条要带关键词，不要只写一句话。
+
+`robots.txt` 放行全站并声明 sitemap；`sitemap.xml` 只有首页一条，改内容后记得更新 `lastmod`。
+`assets/og.png`（1200×630）由 `assets/og.svg` 渲染，改文案后重新生成：
+
+```sh
+rsvg-convert -w 1200 -h 630 assets/og.svg -o assets/og.png
+```
 
 提交到各站长平台是手工步骤：Google Search Console 与 Bing Webmaster 提交
 `https://egent.yuanjiawei.me/sitemap.xml`，百度搜索资源平台需要验证站点并提交同一份 sitemap。
